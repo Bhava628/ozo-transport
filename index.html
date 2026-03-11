@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>OZO Smart Mobility</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f3f6ff;
+margin:0;
+}
+
+header{
+background:#2b7cff;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+padding:20px;
+max-width:800px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:15px;
+padding:12px;
+background:#2b7cff;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+width:100%;
+}
+
+button:hover{
+background:#1f60d1;
+}
+
+.review{
+border-bottom:1px solid #eee;
+padding:10px 0;
+}
+
+.stats{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.statBox{
+background:#eef3ff;
+padding:15px;
+border-radius:10px;
+flex:1;
+text-align:center;
+}
+
+iframe{
+width:100%;
+height:300px;
+border:0;
+margin-top:10px;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>OZO Smart Mobility</h1>
+<p>Technology Driven Transportation Service</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>Book Ride</h3>
+
+<input id="pickup" placeholder="Pickup Location">
+
+<input id="drop" placeholder="Drop Location">
+
+<select id="vehicle">
+<option value="12">Shared Car</option>
+<option value="18">Mini Van</option>
+<option value="25">Premium Ride</option>
+</select>
+
+<button onclick="bookRide()">Find Ride</button>
+
+<p id="result"></p>
+
+</div>
+
+<div class="card">
+
+<h3>Live Map</h3>
+
+<iframe src="https://maps.google.com/maps?q=chennai&t=&z=12&output=embed"></iframe>
+
+</div>
+
+<div class="card">
+
+<h3>Customer Reviews</h3>
+
+<input id="name" placeholder="Name">
+<input id="review" placeholder="Write Review">
+
+<button onclick="addReview()">Submit</button>
+
+<div id="reviews"></div>
+
+</div>
+
+<div class="card">
+
+<h3>Startup Analytics</h3>
+
+<div class="stats">
+
+<div class="statBox">
+<h2 id="rides">0</h2>
+<p>Total Rides</p>
+</div>
+
+<div class="statBox">
+<h2 id="users">0</h2>
+<p>Total Users</p>
+</div>
+
+<div class="statBox">
+<h2 id="revenue">₹0</h2>
+<p>Revenue</p>
+</div>
+
+</div>
+
+<button onclick="generateData()">Generate Data</button>
+
+</div>
+
+</div>
+
+<script>
+
+function bookRide(){
+
+let pickup=document.getElementById("pickup").value
+let drop=document.getElementById("drop").value
+let rate=document.getElementById("vehicle").value
+
+if(pickup=="" || drop==""){
+alert("Enter pickup and drop location")
+return
+}
+
+let distance=Math.floor(Math.random()*10)+5
+let fare=distance*rate
+
+document.getElementById("result").innerHTML=
+"Distance: "+distance+" km <br> Estimated Fare: ₹"+fare
+
+}
+
+function addReview(){
+
+let name=document.getElementById("name").value
+let review=document.getElementById("review").value
+
+if(name==""||review==""){
+alert("Enter review")
+return
+}
+
+let box=document.createElement("div")
+
+box.className="review"
+
+box.innerHTML="<b>"+name+"</b><br>"+review
+
+document.getElementById("reviews").appendChild(box)
+
+}
+
+let rides=120
+let users=85
+let revenue=6000
+
+function generateData(){
+
+rides+=Math.floor(Math.random()*20)
+users+=Math.floor(Math.random()*10)
+revenue+=Math.floor(Math.random()*3000)
+
+document.getElementById("rides").innerText=rides
+document.getElementById("users").innerText=users
+document.getElementById("revenue").innerText="₹"+revenue
+
+}
+
+</script>
+
+</body>
+</html>
+<!-- EXTRA SETTINGS PANEL -->
+
+<div class="container">
+
+<h3>User Settings</h3>
+
+<label>Enable Dark Mode</label>
+<button onclick="toggleDark()">Toggle Dark Mode</button>
+
+<br><br>
+
+<label>Ride Notifications</label>
+<select id="notifications">
+<option>Enabled</option>
+<option>Disabled</option>
+</select>
+
+<br><br>
+
+<label>Select Language</label>
+<select id="language">
+<option>English</option>
+<option>Tamil</option>
+<option>Hindi</option>
+</select>
+
+<br><br>
+
+<label>Emergency Contact</label>
+<input id="emergency" placeholder="Enter Emergency Phone Number">
+
+<button onclick="saveSettings()">Save Settings</button>
+
+<p id="settingsMsg"></p>
+
+</div>
+
+
+
+<script>
+
+function toggleDark(){
+
+document.body.classList.toggle("darkmode")
+
+}
+
+function saveSettings(){
+
+let notify=document.getElementById("notifications").value
+let lang=document.getElementById("language").value
+let contact=document.getElementById("emergency").value
+
+document.getElementById("settingsMsg").innerHTML=
+"Settings Saved ✔ <br> Notifications: "+notify+
+"<br> Language: "+lang+
+"<br> Emergency Contact: "+contact
+
+}
+
+</script>
+
+
+
+<style>
+
+.darkmode{
+background:#121212;
+color:white;
+}
+
+.darkmode .card{
+background:#1e1e1e;
+}
+
+</style>
+<!-- VEHICLE TYPE -->
+<label>Select Vehicle</label>
+<select id="vehicleType">
+<option>Car</option>
+<option>Van</option>
+<option>Bus</option>
+</select>
+
+
+<!-- CHENNAI COMPANIES -->
+<label>Destination – Company (Chennai)</label>
+<select id="companyList">
+<option>Select Company</option>
+<option>TCS – Chennai</option>
+<option>Infosys – Chennai</option>
+<option>Cognizant Technology Solutions</option>
+<option>Wipro Technologies</option>
+<option>HCL Technologies</option>
+<option>Zoho Corporation</option>
+<option>Accenture Chennai</option>
+<option>Capgemini Chennai</option>
+<option>Tech Mahindra Chennai</option>
+<option>Freshworks</option>
+</select>
+
+
+<!-- CHENNAI COLLEGES -->
+<label>Destination – College (Chennai)</label>
+<select id="collegeList">
+<option>Select College</option>
+<option>Anna University</option>
+<option>Loyola College</option>
+<option>Madras Christian College</option>
+<option>SRM Institute of Science and Technology</option>
+<option>Sathyabama Institute of Science and Technology</option>
+<option>Stella Maris College</option>
+<option>Guru Nanak College</option>
+<option>Presidency College Chennai</option>
+<option>Ethiraj College for Women</option>
+<option>Hindustan Institute of Technology</option>
+</select>
+
+
+<!-- CHENNAI SCHOOLS -->
+<label>Destination – School (Chennai)</label>
+<select id="schoolList">
+<option>Select School</option>
+<option>DAV Boys Senior Secondary School</option>
+<option>DAV Girls Senior Secondary School</option>
+<option>PSBB Senior Secondary School</option>
+<option>Padma Seshadri Bala Bhavan</option>
+<option>Chettinad Vidyashram</option>
+<option>St. John's International School</option>
+<option>Velammal Vidyalaya</option>
+<option>Chinmaya Vidyalaya</option>
+<option>Bhavan’s Rajaji Vidyashram</option>
+<option>National Public School Chennai</option>
+</select>
+<script>
+
+function showSelection(){
+
+let vehicle=document.getElementById("vehicleType").value
+let company=document.getElementById("companyList").value
+let college=document.getElementById("collegeList").value
+let school=document.getElementById("schoolList").value
+
+let destination = company || college || school
+
+alert(
+"Vehicle Selected: "+vehicle+
+"\nDestination: "+destination
+)
+
+}
+
+</script>
+<button onclick="showSelection()">Confirm Selection</button>
+<h3>Route Map</h3>
+
+<iframe
+id="routeMap"
+width="100%"
+height="300"
+style="border:0;border-radius:10px"
+src="https://maps.google.com/maps?q=chennai&z=12&output=embed">
+</iframe>
+<button onclick="calculateFare()">Calculate Fare</button>
+
+<p id="fareResult"></p>
+<script>
+
+function calculateFare(){
+
+let vehicle=document.getElementById("vehicleType").value
+
+let baseFare=0
+
+if(vehicle=="Car"){
+baseFare=12
+}
+
+if(vehicle=="Van"){
+baseFare=18
+}
+
+if(vehicle=="Bus"){
+baseFare=8
+}
+
+let distance=Math.floor(Math.random()*15)+5
+
+let fare=distance*baseFare
+
+document.getElementById("fareResult").innerHTML=
+"Distance: "+distance+" km <br> Estimated Fare: ₹"+fare
+
+}
+
+</script>
+<h3>OZO Startup Analytics</h3>
+
+<p>Total Rides Today: <b id="rides">120</b></p>
+<p>Total Users: <b id="users">85</b></p>
+<p>Total Revenue: ₹<b id="revenue">6400</b></p>
+
+<button onclick="generateAnalytics()">Update Analytics</button>
+<script>
+
+function generateAnalytics(){
+
+let rides=Math.floor(Math.random()*200)+100
+let users=Math.floor(Math.random()*150)+50
+let revenue=Math.floor(Math.random()*10000)+5000
+
+document.getElementById("rides").innerText=rides
+document.getElementById("users").innerText=users
+document.getElementById("revenue").innerText=revenue
+
+}
+
+</script>
+<!-- OZO LAUNCH SCREEN -->
+
+<div id="launchScreen">
+
+<h1>OZO</h1>
+
+<p>Smart Mobility for Chennai</p>
+
+<button onclick="startApp()">Enter App</button>
+
+</div>
+<style>
+#launchScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#2b7cff;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+font-family:Poppins;
+}
+
+#launchScreen h1{
+font-size:60px;
+margin-bottom:10px;
+}
+
+#launchScreen p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+#launchScreen button{
+padding:12px 25px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:white;
+color:#2b7cff;
+cursor:pointer;
+}
+</style>
+<script>
+
+function startApp(){
+
+document.getElementById("launchScreen").style.display="none"
+
+}
+
+</script>
